@@ -1,0 +1,17 @@
+{
+  "bds_version": "1.26.70.3",
+  "executable_size": 266257312,
+  "site_signature": "E8 ?? ?? ?? ?? 48 8D 9C 24 ?? ?? 00 00 C6 84 24 ?? ?? 00 00 00 C6 84 24 ?? ?? 00 00 00 41 80 7C 24 60 01 75 13 48 89 DF 4C 89 E6 E8 ?? ?? ?? ??",
+  "expected_site_bytes": "E8 85 58 5A FE 48 8D 9C 24 E8 02 00 00 C6 84 24 E8 02 00 00 00 C6 84 24 48 03 00 00 00 41 80 7C 24 60 01 75 13 48 89 DF 4C 89 E6 E8 CA 3F E9 FD",
+  "site_rva": "0x87a92e6",
+  "helper_rva": "0x6d4eb70",
+  "offset_xuid": 0,
+  "offset_xbox_live_name": 144,
+  "offset_engaged": 296,
+  "offset_string_size": 24,
+  "_what": "Same call site as 1.26.65.1 (ServerNetworkHandler::_processValidatedLoginPacket, the PlayerAuthenticationInfo copy constructor call), at 0x87a92e6 in 1.26.70.3.",
+  "_register_contract": "rbx = PlayerAuthenticationInfo& (source of the copy, rsi at the call site), r12 = optional<MessToken>&, rbp = this (ServerNetworkHandler), r13 = NetworkIdentifier, r14 = shared_ptr<LoginPacket>.",
+  "_derived_by": "The 1.26.65.1 site signature matched once in the 1.26.70.3 Linux binary (Endstone 0.11.17). The function head is instruction-identical apart from two ServerNetworkHandler member offsets (0x3b8/0x3b0 -> 0x3a0/0x398) that the hook does not use; the helper's first 512 bytes equal the 1.26.65.1 helper except call displacements, so the PlayerAuthenticationInfo layout and offsets are unchanged.",
+  "_note": "Verify with the xuidforward profile tool against this server's bedrock_server binary.",
+  "result_register": "rdi"
+}

@@ -1,0 +1,18 @@
+{
+  "bds_version": "1.26.70.3",
+  "executable_size": 244155768,
+  "site_signature": "E8 ?? ?? ?? ?? 90 48 8B 95 D0 06 00 00 4C 8D BD C0 04 00 00 C6 85 40 05 00 00 00 80 BA 80 00 00 00 01 75 10",
+  "expected_site_bytes": "E8 6B EC FF FF 90 48 8B 95 D0 06 00 00 4C 8D BD C0 04 00 00 C6 85 40 05 00 00 00 80 BA 80 00 00 00 01 75 10",
+  "site_rva": "0x11eca20",
+  "helper_rva": "0x11eb690",
+  "offset_xuid": 0,
+  "offset_xbox_live_name": 192,
+  "offset_engaged": 0,
+  "offset_string_size": 32,
+  "result_register": "r14",
+  "_what": "ServerNetworkHandler::_processValidatedLoginPacket - the PlayerAuthenticationInfo copy-constructor call at 0x11eca20 (helper 0x11eb690), same site as 1.26.65.1. The destination is held in r14 (lea r14,[rbp+0x340] right before the call).",
+  "_register_contract": "At the call: rcx = &copy (destination, = r14), rdx = rdi = const PlayerAuthenticationInfo& (the source, the function's 4th parameter homed from r9), r14 = &copy held across. result_register r14 = the copy the hook reads and rewrites.",
+  "_abi": "MSVC x86-64. std::string is 32 bytes (data+0, size+16, capacity+24; small-string buffer holds 15 chars). BDS dynamically links msvcp140.dll/vcruntime140.dll/UCRT, so the shim (built /MD) shares the same std::string ABI and heap: the XUID is written with the real std::string::assign, which allocates when it does not fit the 15-char buffer.",
+  "_derived_by": "The 1.26.65.1 Windows site signature matched once in the 1.26.70.3 bedrock_server.exe .text; the bytes before the call (lea r14,[rbp+0x340]; mov rcx,r14; mov rdx,rdi) are unchanged, and the Linux build of the same version keeps the PlayerAuthenticationInfo layout, so the offsets are carried over. Not yet run on a Windows server.",
+  "_note": "Windows BDS + Endstone 0.11.17."
+}

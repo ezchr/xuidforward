@@ -35,6 +35,7 @@ import json
 import re
 import socket
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -84,6 +85,14 @@ DEFAULT_CONFIG = {
     "profile": "",
     "shim_path": "",
 }
+
+
+def _profile_build(path: Path) -> tuple:
+    """Sort key of a bundled profile: the BDS build it names (1.26.70.3-linux-x86_64.json ->
+    (1, 26, 70, 3)), then whether it is for this OS; sorted in reverse, this OS comes first."""
+    parts = path.name.split("-", 1)[0].split(".")
+    this_os = "-windows-" if sys.platform.startswith("win") else "-linux-"
+    return tuple(int(x) if x.isdigit() else 0 for x in parts), this_os in path.name
 
 
 class XuidForward(Plugin):
@@ -163,8 +172,13 @@ class XuidForward(Plugin):
         else:
             # None chosen: the shim's built-in profile, then each profile shipped with the plugin,
             # for the BDS builds it supports. The self-check only reads the BDS image, so trying
-            # them is safe; the first that matches this build is used.
-            bundled = sorted(Path(__file__).parent.joinpath("profiles").glob("*.json"))
+            # them is safe; the first that matches this build is used. Newest build first: a call
+            # site that did not change matches older profiles too, and the log should name this build.
+            bundled = sorted(
+                Path(__file__).parent.joinpath("profiles").glob("*.json"),
+                key=_profile_build,
+                reverse=True,
+            )
             candidates = [""] + [str(p) for p in bundled]
         profile = None
         for candidate in candidates:

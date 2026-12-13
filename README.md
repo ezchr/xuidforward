@@ -4,8 +4,8 @@ An [Endstone](https://github.com/EndstoneMC/endstone) plugin that makes a Bedroc
 Server keep the real XUID from a self-signed (offline) login, so players who reach the server
 through a proxy get their own persistent player record instead of a fresh, empty one every join.
 
-> **Supports BDS 1.26.65.1 (Endstone 0.11.16) on both Linux x86-64 and Windows x64**, plus
-> 1.26.60.6 and 1.26.51.1 on Linux. One wheel works on both systems. The plugin picks the profile that matches your BDS build by itself. It locates its
+> **Supports BDS 1.26.70.3 (Endstone 0.11.17) and 1.26.65.1 (Endstone 0.11.16) on both Linux
+> x86-64 and Windows x64**, plus 1.26.60.6 and 1.26.51.1 on Linux. One wheel works on both systems. The plugin picks the profile that matches your BDS build by itself. It locates its
 > patch site by signature, so it also installs on later builds that only shifted addresses; it
 > refuses to patch if it can't find the site uniquely. See [Status](#status).
 >
@@ -102,6 +102,7 @@ Supported out of the box:
 
 | BDS | Linux x86-64 | Windows x64 |
 |---|---|---|
+| 1.26.70.3 (Endstone 0.11.17) | yes | yes (not yet run on a server) |
 | 1.26.65.1 (Endstone 0.11.16) | yes | yes |
 | 1.26.60.6 | yes | — |
 | 1.26.51.1 | yes | — |
@@ -186,6 +187,11 @@ Still keep BDS reachable only by the proxy if you can: with `online-mode=false`,
 it can join, just without anyone's XUID.
 
 ## Status
+
+**1.26.70.3:** supported on Linux (Endstone 0.11.17): the profile matches, a relayed self-signed
+login and a Java player staged by Delta both registered under their XUID. The Windows profile
+matches bedrock_server.exe 1.26.70.3 by signature and keeps the 1.26.65.1 offsets; it has not
+been run on a Windows server yet.
 
 **1.26.65.1:** supported on Linux and Windows (Endstone 0.11.16). The Windows build was tested on a
 live Windows BDS 1.26.65.1: the profile matches and the hook installs and uninstalls cleanly.
