@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-19)
+- BDS 1.26.71.1 (Endstone 0.11.18) profiles for Linux x86-64 and Windows x64. The login call site, the copy helper and the field offsets are unchanged from 1.26.70.3. Tested on a Linux and a Windows server.
+- The bundled profiles are tried before the shim's built-in one. On Windows the built-in profile (made for 1.26.65.1) matched later builds by signature first, so the log named the wrong BDS build.
+
 ## 1.2.0 (2026-12-13)
 - BDS 1.26.70.3 (Endstone 0.11.17) profiles for Linux x86-64 and Windows x64. The login call site and field offsets are unchanged. The Windows profile matches bedrock_server.exe 1.26.70.3 but has not yet been run on a Windows server.
 - Bundled profiles are tried newest build first, this OS first. Before, an older profile whose signature still matched could be picked, and the log named the wrong BDS build.

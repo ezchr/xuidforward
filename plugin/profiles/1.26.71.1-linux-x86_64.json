@@ -1,0 +1,17 @@
+{
+  "bds_version": "1.26.71.1",
+  "executable_size": 266428720,
+  "site_signature": "E8 ?? ?? ?? ?? 48 8D 9C 24 ?? ?? 00 00 C6 84 24 ?? ?? 00 00 00 C6 84 24 ?? ?? 00 00 00 41 80 7C 24 60 01 75 13 48 89 DF 4C 89 E6 E8 ?? ?? ?? ??",
+  "expected_site_bytes": "E8 65 4F 5A FE 48 8D 9C 24 E8 02 00 00 C6 84 24 E8 02 00 00 00 C6 84 24 48 03 00 00 00 41 80 7C 24 60 01 75 13 48 89 DF 4C 89 E6 E8 AA 36 E9 FD",
+  "site_rva": "0x87d1de6",
+  "helper_rva": "0x6d76d50",
+  "offset_xuid": 0,
+  "offset_xbox_live_name": 144,
+  "offset_engaged": 296,
+  "offset_string_size": 24,
+  "_what": "Same call site as 1.26.65.1 (ServerNetworkHandler::_processValidatedLoginPacket, the PlayerAuthenticationInfo copy constructor call), at 0x87d1de6 in 1.26.71.1.",
+  "_register_contract": "rbx = PlayerAuthenticationInfo& (source of the copy, rsi at the call site), r12 = optional<MessToken>&, rbp = this (ServerNetworkHandler), r13 = NetworkIdentifier, r14 = shared_ptr<LoginPacket>.",
+  "_derived_by": "The 1.26.70.3 site signature matches once in the 1.26.71.1 Linux binary (Endstone 0.11.18). The disassembly around the site and the helper's first 400 bytes are identical to 1.26.70.3 apart from call and RIP-relative displacements, so the PlayerAuthenticationInfo layout and offsets are unchanged.",
+  "_note": "Verify with the xuidforward profile tool against this server's bedrock_server binary.",
+  "result_register": "rdi"
+}

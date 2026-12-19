@@ -170,16 +170,17 @@ class XuidForward(Plugin):
             # A profile the operator chose: that one or nothing.
             candidates = [profile_path]
         else:
-            # None chosen: the shim's built-in profile, then each profile shipped with the plugin,
-            # for the BDS builds it supports. The self-check only reads the BDS image, so trying
-            # them is safe; the first that matches this build is used. Newest build first: a call
-            # site that did not change matches older profiles too, and the log should name this build.
+            # None chosen: each profile shipped with the plugin, for the BDS builds it supports,
+            # then the shim's built-in profile. The self-check only reads the BDS image, so trying
+            # them is safe; the first that matches this build is used. Newest build first, and the
+            # built-in one last: a call site that did not change matches older profiles too, and
+            # the log should name this build.
             bundled = sorted(
                 Path(__file__).parent.joinpath("profiles").glob("*.json"),
                 key=_profile_build,
                 reverse=True,
             )
-            candidates = [""] + [str(p) for p in bundled]
+            candidates = [str(p) for p in bundled] + [""]
         profile = None
         for candidate in candidates:
             rc = self._shim.xf_self_check(candidate.encode(), buffer, len(buffer))
